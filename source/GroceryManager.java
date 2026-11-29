@@ -10,7 +10,11 @@ public class GroceryManager {
     private int wastedRecordCount;
     private int nextGroceryId; //new for simplicity
 
-    public GroceryManager() {
+    private FileManager fileManager; // used to autosave after every change
+
+    public GroceryManager(FileManager fileManager) {
+        this.fileManager = fileManager;
+
         groceries = new ArrayList<>();
         wasteRecords = new ArrayList<>();
 
@@ -38,10 +42,18 @@ public class GroceryManager {
         }
     }
 
+    // Autosave: writes the current data to the files.
+    // Called after every change; also public so Main can call it
+    // after edits made directly on a GroceryItem.
+    public void saveChanges() {
+        fileManager.saveAll(this);
+    }
+
     // Add a grocery item
     public void addGrocery(GroceryItem item) {
         groceries.add(item);
         groceryCount++;
+        saveChanges();
     }
 
     // Find a grocery item using its ID
@@ -58,19 +70,15 @@ public class GroceryManager {
 
     //search for the item
     public ArrayList<GroceryItem> searchGrocery(String keyword) {
-        boolean isFound = false;
         ArrayList<GroceryItem> results = new ArrayList<>();
-
-        for (GroceryItem item : groceries){
-            if (item.getName().equalsIgnoreCase(keyword)){
+        
+        for (GroceryItem item : groceries) {
+            if (item.getName().toLowerCase().contains(keyword.toLowerCase())) { //turns the name of the grocery into lowercase, and converts ALSO the keyword to lowercase
                 results.add(item);
-                isFound = true;
             }
         }
-        if (isFound){
-            return results;
-        }
-        return null;
+
+        return results;
     }
 
 
@@ -84,6 +92,7 @@ public class GroceryManager {
 
         groceries.remove(item);
         groceryCount--;
+        saveChanges();
 
         return true;
     }
@@ -103,6 +112,8 @@ public class GroceryManager {
             groceries.remove(item);
             groceryCount--;
         }
+
+        saveChanges();
 
         return true;
     }
@@ -141,6 +152,8 @@ public class GroceryManager {
             groceryCount--;
         }
 
+        saveChanges();
+
         return true;
     }
 
@@ -154,7 +167,7 @@ public class GroceryManager {
         System.out.println("\n================ CURRENT GROCERIES ================");
 
         System.out.printf(
-            "%-10s %-18s %-15s %-10s %-15s %s%n",
+            "%-10s %-18s %-15s %-10s %-15s %s%n", //this allows the alignement
             "ID", "Name", "Category", "Quantity", "Expiration", "Total Price"
         );
 
@@ -164,32 +177,44 @@ public class GroceryManager {
     }
 
     // Find items that are already expired or expire within the next three days
-    public void checkExpiringItems() {
-        LocalDate today = LocalDate.now();
-        LocalDate limit = today.plusDays(3);
+public void checkExpiringItems() {
+    LocalDate today = LocalDate.now();
+    LocalDate limit = today.plusDays(3);
 
-        boolean found = false;
+    boolean found = false;
 
-        System.out.println("\n============= EXPIRATION ALERTS =============");
+    System.out.println("EXPIRATION ALERTS!");
 
-        for (GroceryItem item : groceries) {
+    for (GroceryItem item : groceries) {
 
-            LocalDate expiration = item.getExpirationDate();
+        LocalDate expiration = item.getExpirationDate();
 
-            if (expiration.isBefore(today)) {
-                System.out.println("there");
-                System.out.println(item.getDetails() + "  [EXPIRED]");
-                found = true;
-            } else if (!expiration.isAfter(limit)) {
-                System.out.println(item.getDetails());
+        boolean expired = expiration.isBefore(today);
+        boolean expiringSoon = !expiration.isAfter(limit);
+
+        if (expired || expiringSoon) {
+
+            // Print the header once, right before the first alert
+            if (!found) {
+                System.out.printf(
+                    "%-10s %-18s %-15s %-10s %-15s %s%n",
+                    "ID", "Name", "Category", "Quantity", "Expiration", "Total Price"
+                );
                 found = true;
             }
-        }
 
-        if (!found) {
-            System.out.println("No expired items or items expiring within the next three days.");
+            if (expired) {
+                System.out.println(item.getDetails() + "  [EXPIRED]");
+            } else {
+                System.out.println(item.getDetails());
+            }
         }
     }
+
+    if (!found) {
+        System.out.println("No expired items or items expiring within the next three days.");
+    }
+}
 
     // Display waste history
     public void displayWasteHistory() {
