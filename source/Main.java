@@ -68,7 +68,11 @@ public class Main {
                     showReport(new WasteReport(groceryManager.getWasteRecords()));
                     break;
 
-                case 10:
+                case 10: 
+                    showReport(new InventoryReport(groceryManager.getGroceries()));//refer to GroceryManager line 234
+                    break;
+
+                case 11:
                     running = false;
                     System.out.println("Exiting program...");
                     break;
@@ -94,7 +98,8 @@ public class Main {
         System.out.println("7. Log Wasted Grocery");
         System.out.println("8. View Waste History");
         System.out.println("9. View Waste Report");
-        System.out.println("10. Exit");
+        System.out.println("10. View Inventory Report");
+        System.out.println("11. Exit");
         System.out.println("=======================================");
     }
 
@@ -114,7 +119,7 @@ public class Main {
 
         String id = groceryManager.generateGroceryId();
 
-        GroceryItem item = new GroceryItem(id, name, category, quantity, expirationDate, price);
+        GroceryItem item = new GroceryItem(id, name, category, quantity, expirationDate, price); //calls the constructor to record the input
 
         groceryManager.addGrocery(item);
 
@@ -280,7 +285,7 @@ public class Main {
             "Enter disposal reason (e.g. expired, moldy, spoiled): "
         );
 
-        groceryManager.logWasted(id, amount, reason);
+        groceryManager.logWasted(id, amount, reason); //
 
         System.out.println("Waste record created successfully.");
     }
