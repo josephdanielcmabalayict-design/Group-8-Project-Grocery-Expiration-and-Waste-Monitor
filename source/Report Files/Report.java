@@ -17,7 +17,6 @@ abstract class Report {
 
     protected abstract void printBody();
 
-    // Hooks with defaults, so subclasses override them only if needed
     protected boolean hasData() {
         return true;
     }
