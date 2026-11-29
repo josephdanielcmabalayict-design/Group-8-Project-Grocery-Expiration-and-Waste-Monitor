@@ -26,6 +26,7 @@ This project demonstrates the application of Object-Oriented Programming (OOP) p
 | Log Wasted Grocery | Records wasted quantities, reasons, and estimated losses. |
 | View Waste History | Displays previously recorded waste entries. |
 | View Waste Report | Generates a report based on recorded waste information. |
+| View Inventory Report | Generates a report based on recorded grocery information. |
 | Save and Exit | Saves inventory and waste records before closing the application. |
 
 ## Technologies Used
@@ -58,9 +59,9 @@ Additionally, changing the quantity recalculates the total price based on the un
 
 Abstraction means hiding implementation details and exposing only the operations necessary for other parts of the program to use.
 
-The `Report` class demonstrates abstraction by defining the methods that every report must provide, such as `getTitle()` and `printBody()`, without specifying their complete implementation.
+The `Report` class demonstrates abstraction by defining the methods that every report must provide, such as `getTitle()` and `printBody()`, without specifying their complete implementation. The `displayReport()` method handles the general reporting process, allowing the caller to display a report without knowing its internal details.
 
-The `displayReport()` method handles the general reporting process, allowing the caller to display a report without knowing its internal details.
+The `InventoryReport` class further demonstrates abstraction by handling the calculations and display of inventory statistics, such as total grocery items, remaining quantity, and inventory value. The caller only needs to provide the grocery list and call the report method.
 
 Abstraction is also demonstrated when `Main` calls methods such as `groceryManager.logWasted()`. The caller does not need to know the internal steps involved in finding the grocery item, updating its quantity, creating a waste record, and saving the data.
 
@@ -68,9 +69,9 @@ Abstraction is also demonstrated when `Main` calls methods such as `groceryManag
 
 Inheritance allows a class to reuse and extend the behavior of another class.
 
-The `WasteReport` class extends the abstract `Report` class. It inherits the shared reporting behavior, including the `displayReport()` method, instead of implementing the entire reporting process again.
+The `WasteReport` and `InventoryReport` classes extend the abstract `Report` class. They inherit the shared reporting structure and behavior, including the `displayReport()` method, instead of implementing the entire reporting process again.
 
-The `Report` class provides the general structure and shared logic, while `WasteReport` supplies the waste-specific implementation, such as the report title, waste calculations, and empty-data message.
+The `Report` class provides the general structure and shared logic, while `WasteReport` and `InventoryReport` provide their specific implementations, such as waste calculations, inventory summaries, report titles, and empty-data messages.
 
 This reduces code duplication and allows the reporting structure to be extended with additional report types.
 
@@ -78,11 +79,11 @@ This reduces code duplication and allows the reporting structure to be extended 
 
 Polymorphism allows the same method call to produce different behavior depending on the actual object being used.
 
-The `WasteReport` class overrides methods inherited from `Report`, including `getTitle()`, `printBody()`, `hasData()`, and `getEmptyMessage()`.
+The `WasteReport` and `InventoryReport` classes override methods inherited from `Report`, including `getTitle()`, `printBody()`, `hasData()`, and `getEmptyMessage()`.
 
-When the inherited `displayReport()` method calls these methods, Java executes the overridden implementations belonging to the actual `WasteReport` object.
+When the inherited `displayReport()` method calls these methods, Java executes the overridden implementations belonging to the actual report object.
 
-The `showReport(Report report)` method in `Main` also demonstrates polymorphism because it accepts a `Report` reference. This allows different report subclasses to be passed to the same method, provided they follow the `Report` structure.
+The `showReport(Report report)` method in `Main` also demonstrates polymorphism because it accepts a `Report` reference. This allows different report subclasses, such as `WasteReport` and `InventoryReport`, to be passed to the same method, provided they follow the `Report` structure.
 
 ## System Requirements
 
