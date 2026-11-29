@@ -156,15 +156,15 @@ public class FileManager {
         return records;
     }
 
-    // Save all data
+
+    // Save all data (called automatically after every change).
+    // Stays quiet on success so the menu isn't spammed; only reports failures.
     public void saveAll(GroceryManager manager) {
 
         boolean grocerySaved = saveGroceries(manager.getGroceries());
         boolean wasteSaved = saveWasteRecords(manager.getWasteRecords());
 
-        if (grocerySaved && wasteSaved) {
-            System.out.println("Data saved successfully.");
-        } else {
+        if (!grocerySaved || !wasteSaved) {
             System.out.println("Error saving data.");
         }
     }
