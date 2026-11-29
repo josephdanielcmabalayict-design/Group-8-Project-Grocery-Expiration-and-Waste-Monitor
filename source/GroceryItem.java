@@ -10,8 +10,7 @@ public class GroceryItem {
         private double price;
         private double unitPrice;
 
-        //constructor for new grocery
-        public GroceryItem(String groceryId, String name, String category, int quantity, 
+        public GroceryItem(String groceryId, String name, String category, int quantity, //constructor for every each created grocery
                            LocalDate expirationDate, double price){
             
             if (quantity <= 0) {
@@ -24,10 +23,10 @@ public class GroceryItem {
             this.quantity = quantity;
             this.expirationDate = expirationDate;
             this.price = price;
-            this.unitPrice = price / quantity; //from sirs suggestion. try 2 understand this part better
+            this.unitPrice = price / quantity; //to keep price consistent when grocery quantity decreases
         }
 
-        //constructor for loading saved grocery
+        //constructor for loading saved grocery, different to avoid rounding errors during loading. (error would show if one uses the previous constructor)
         public GroceryItem(String groceryId, String name, String category, int quantity, 
                            LocalDate expirationDate, double price, double unitPrice) {
 
@@ -44,7 +43,7 @@ public class GroceryItem {
         this.unitPrice = unitPrice;
     }
 
-        //the gettersz
+        //the getters
         public String getGroceryId() {
             return groceryId;
         }
@@ -77,7 +76,7 @@ public class GroceryItem {
         return String.format(
             "%-10s %-18s %-15s %-10d %-15s PHP %.2f",
             groceryId, name, category, quantity, expirationDate, price
-        ); //String format
+        ); //String format that allows the values to return with a proper format
         }
 
        //Setters
@@ -95,7 +94,7 @@ public class GroceryItem {
             }
 
             this.quantity = quantity;
-            this.price = unitPrice * quantity; //bcos divided
+            this.price = unitPrice * quantity; //makes sure the values are synced
        }
 
        public void setPrice (double price){
@@ -104,7 +103,7 @@ public class GroceryItem {
             }
 
             this.price = price;
-            this.unitPrice = price / quantity; //update happens twice i think? bcos both changes affect both variables. makes sense.
+            this.unitPrice = price / quantity; //(2) makes sure the values are synced
         }
 
        public void setExpirationDate (LocalDate expirationDate){
