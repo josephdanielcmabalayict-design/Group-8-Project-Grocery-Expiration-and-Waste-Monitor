@@ -10,11 +10,10 @@ class WasteRecord {
     private double estimatedLoss;
     private String disposalReason;
     private LocalDate disposalDate;
-    
-    public WasteRecord(String wasteRecordID, String groceryId, String itemName, String category, int quantity, double estimatedLoss,
-                       String disposalReason, LocalDate disposalDate) {
 
-        this.wasteRecordID = wasteRecordID;
+    public WasteRecord( String groceryId, String itemName, String category, int quantity, double estimatedLoss,
+                       String disposalReason, LocalDate disposalDate) { //constructor only and no setters because logs cant be changed after being created
+
         this.groceryId = groceryId;
         this.itemName = itemName;
         this.category = category;
@@ -25,9 +24,6 @@ class WasteRecord {
     }
 
     // Getters
-    public String getWasteRecordID() {
-        return wasteRecordID;
-    }
 
     public String getGroceryID() {
         return groceryId;
