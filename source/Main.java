@@ -5,8 +5,8 @@ public class Main {
 
     private static Scanner scanner = new Scanner(System.in);
 
-    private static GroceryManager groceryManager = new GroceryManager(); //so we can call the functions inside GroceryManager
-    private static FileManager fileManager = new FileManager();  //same but for fileManager methods
+    private static FileManager fileManager = new FileManager();  //declared first because GroceryManager needs it for autosave
+    private static GroceryManager groceryManager = new GroceryManager(fileManager); //so we can call the functions inside GroceryManager
    
     public static void main(String[] args) {
 
@@ -32,7 +32,7 @@ public class Main {
             switch (choice) {
 
                 case 1:
-                    groceryManager.displayGroceries();
+                    groceryManager.displayGroceries(); //saveWasteRecords(ArrayList<WasteRecord> records);
                     break;
 
                 case 2:
@@ -53,6 +53,7 @@ public class Main {
 
                 case 6:
                     consumeGroceryMenu();
+                    
                     break;
 
                 case 7:
@@ -68,7 +69,6 @@ public class Main {
                     break;
 
                 case 10:
-                  fileManager.saveAll(groceryManager);
                     running = false;
                     System.out.println("Exiting program...");
                     break;
@@ -94,7 +94,7 @@ public class Main {
         System.out.println("7. Log Wasted Grocery");
         System.out.println("8. View Waste History");
         System.out.println("9. View Waste Report");
-        System.out.println("10. Save and Exit");
+        System.out.println("10. Exit");
         System.out.println("=======================================");
     }
 
@@ -132,11 +132,11 @@ public class Main {
             System.out.println("No items found.");
         } else {
             System.out.printf(
-            "%-10s %-18s %-15s %-10s %-15s %s%n",
-            "ID", "Name", "Category", "Quantity", "Expiration", "Total Price");
+            "Items Found:\n%-10s %-18s %-15s %-10s %-15s %s%n",
+            "ID", "Name", "Category", "Quantity", "Expiration", "Total Price"); //the upper part
 
             for (GroceryItem item : results) {
-                System.out.println(item.getDetails());
+                System.out.println(item.getDetails()); //then displays all
             }
 
         }
@@ -193,6 +193,8 @@ public class Main {
                 System.out.println("Invalid choice.");
                 return;
         }
+
+        groceryManager.saveChanges(); // edits happen directly on the item, so save here
 
         System.out.println("Grocery item updated successfully.");
     }
@@ -282,15 +284,6 @@ public class Main {
 
         System.out.println("Waste record created successfully.");
     }
-
-    // Display waste report using a parent-class reference
-    private static void displayWasteReport() {
-
-        Report report = new WasteReport(groceryManager.getWasteRecords());
-
-        report.displayReport();
-    }
-
 
     //input validations
     private static int readInt(String prompt) {
