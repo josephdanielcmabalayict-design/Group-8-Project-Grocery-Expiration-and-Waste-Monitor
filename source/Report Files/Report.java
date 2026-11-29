@@ -1,7 +1,5 @@
-abstract class Report {
-
-    // Template method: the display sequence is fixed here, and subclasses
-    // only supply the title, the data check, and the body.
+abstract class Report {//the template for reports
+    
     public final void displayReport() {
 
         if (!hasData()) {
