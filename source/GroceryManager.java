@@ -177,42 +177,38 @@ public class GroceryManager {
     }
 
     // Find items that are already expired or expire within the next three days
+
 public void checkExpiringItems() {
     LocalDate today = LocalDate.now();
-    LocalDate limit = today.plusDays(3);
 
-    boolean found = false;
+    boolean foundExpired = false;
+    boolean foundExpiringSoon = false;
 
-    System.out.println("EXPIRATION ALERTS!");
+    System.out.println("\nEXPIRATION ALERTS");
 
     for (GroceryItem item : groceries) {
-
         LocalDate expiration = item.getExpirationDate();
 
-        boolean expired = expiration.isBefore(today);
-        boolean expiringSoon = !expiration.isAfter(limit);
-
-        if (expired || expiringSoon) {
-
-            // Print the header once, right before the first alert
-            if (!found) {
-                System.out.printf(
-                    "%-10s %-18s %-15s %-10s %-15s %s%n",
-                    "ID", "Name", "Category", "Quantity", "Expiration", "Total Price"
-                );
-                found = true;
+        if (expiration.isBefore(today)) {
+            if (!foundExpired) {
+                System.out.println("\nAlready Expired:");
+                foundExpired = true;
             }
 
-            if (expired) {
-                System.out.println(item.getDetails() + "  [EXPIRED]");
-            } else {
-                System.out.println(item.getDetails());
+            System.out.println("- " + item.getName());
+
+        } else if (!expiration.isAfter(today.plusDays(3))) {
+            if (!foundExpiringSoon) {
+                System.out.println("\nExpiring Soon (within 3 days):");
+                foundExpiringSoon = true;
             }
+
+            System.out.println("- " + item.getName());
         }
     }
 
-    if (!found) {
-        System.out.println("No expired items or items expiring within the next three days.");
+    if (!foundExpired && !foundExpiringSoon) {
+        System.out.println("No expiration alerts.");
     }
 }
 
