@@ -9,7 +9,7 @@ public class WasteReport extends Report {
     }
 
     @Override
-    protected String getTitle() {
+    protected String getTitle() {//override, creating its own getTitle (polymorphism)
         return "WASTE REPORT";
     }
 
@@ -26,42 +26,52 @@ public class WasteReport extends Report {
     @Override
     protected void printBody() {
 
-        int totalWasteQuantity = 0;
-        double totalEstimatedLoss = 0;
+    int totalWasteQuantity = 0; //stores  waste qty
+    double totalEstimatedLoss = 0; //estimated loss
 
-        HashMap<String, Integer> categoryTotals = new HashMap<>();
+    for (WasteRecord record : wasteRecords) {
+        totalWasteQuantity += record.getQuantity(); //gets the qty from the waste record
+        totalEstimatedLoss += record.getEstimatedLoss(); //gets the values from waste record
+    }
 
-        for (WasteRecord record : wasteRecords) {
+    int highestQuantity = 0;
 
-            totalWasteQuantity += record.getQuantity();
-            totalEstimatedLoss += record.getEstimatedLoss();
+    for (WasteRecord record : wasteRecords) {//Finds the highest total quantity wasted by any single category
+        int categoryTotal = getCategoryTotal(record.getCategory()); //gets each groceries quantity
 
-            String category = record.getCategory();
-
-            categoryTotals.put(
-                category,
-                categoryTotals.getOrDefault(category, 0) + record.getQuantity()
-            );
+        if (categoryTotal > highestQuantity) { //assigns the current highest quantity
+            highestQuantity = categoryTotal;
         }
+    }
 
-        int highestQuantity = 0;
+    System.out.println("Total Waste Records: " + wasteRecords.size());
+    System.out.println("Total Items Wasted: " + totalWasteQuantity);
+    System.out.printf("Total Estimated Loss: PHP %.2f%n", totalEstimatedLoss);
 
-        for (int quantity : categoryTotals.values()) {
-            if (quantity > highestQuantity) {
-                highestQuantity = quantity;
-            }
+    System.out.println("\nMost Wasted Category:");
+
+    ArrayList<String> printed = new ArrayList<>();//print every category that matches the highest total to handles tied category
+
+    for (WasteRecord record : wasteRecords) {
+        String category = record.getCategory();
+
+        if (!printed.contains(category) && getCategoryTotal(category) == highestQuantity) { //checks if the category has been printed and 
+            System.out.println(category + " - " + highestQuantity + " item(s)"); //category's total quantity matches the highest quantity.
+            printed.add(category);
         }
+    }
+}
 
-        System.out.println("Total Waste Records: " + wasteRecords.size());
-        System.out.println("Total Items Wasted: " + totalWasteQuantity);
-        System.out.printf("Total Estimated Loss: PHP %.2f%n", totalEstimatedLoss);
+// Adds up the quantity wasted for one category
+private int getCategoryTotal(String category) {
+    int total = 0;
 
-        System.out.println("\nMost Wasted Category:");
-
-        for (String category : categoryTotals.keySet()) {
-            if (categoryTotals.get(category) == highestQuantity) {
-                System.out.println(category + " - " + highestQuantity + " item(s)");
-            }
+    for (WasteRecord record : wasteRecords) {//checks whether the category of the current record matches the category we're looking for.
+        if (record.getCategory().equals(category)) {
+            total += record.getQuantity();
         }
+    }
+
+    return total;
     }
 }
