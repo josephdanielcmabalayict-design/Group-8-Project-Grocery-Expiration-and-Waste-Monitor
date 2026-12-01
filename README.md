@@ -195,22 +195,22 @@ Run each test using the program and fill in the **Actual Result** and **Status**
 
 | Test ID | Test Scenario | Test Input / Steps | Expected Result | Actual Result / Status |
 |---|---|---|---|---|
-| TC-01 | Add a grocery with valid details | Enter a name, category, positive quantity, valid date, and non-negative price. | The grocery item is added to the inventory. | To be tested |
-| TC-02 | Add a grocery with invalid quantity | Enter zero or a negative quantity. | The program rejects the invalid quantity or requests valid input. | To be tested |
-| TC-03 | Add a grocery with invalid date | Enter a date that does not follow `YYYY-MM-DD`. | The program rejects the invalid date or requests a valid date. | To be tested |
-| TC-04 | View grocery inventory | Select View Current Groceries when records exist. | The recorded grocery items are displayed. | To be tested |
-| TC-05 | Search for an existing grocery | Search using the name of an item in the inventory. | The matching grocery record is displayed. | To be tested |
-| TC-06 | Search for a missing grocery | Search using a name that is not in the inventory. | The program displays a no-match or not-found message. | To be tested |
-| TC-07 | Edit an existing grocery | Enter a valid grocery ID and update one field. | The selected grocery record is updated. | To be tested |
-| TC-08 | Delete an existing grocery | Enter a valid grocery ID and confirm deletion. | The item is removed from the active inventory. | To be tested |
-| TC-09 | Cancel grocery deletion | Select a grocery and decline the confirmation. | The grocery item remains in the inventory. | To be tested |
-| TC-10 | Log consumed quantity | Enter a valid grocery ID and a quantity within the available stock. | The consumed quantity is recorded and the remaining quantity is updated. | To be tested |
-| TC-11 | Consume more than available | Enter a quantity greater than the item's available quantity. | The program prevents the invalid consumption entry. | To be tested |
-| TC-12 | Log wasted grocery | Enter a valid grocery ID, waste quantity, and reason. | A waste record is created and the estimated loss is recorded. | To be tested |
-| TC-13 | View waste history | Select View Waste History after recording waste. | The saved waste entries are displayed. | To be tested |
-| TC-14 | View waste report | Select View Waste Report after recording waste. | The report displays information based on recorded waste entries. | To be tested |
-| TC-15 | Save and reload records | Save and exit, then run the program again. | Previously saved grocery and waste records are loaded. | To be tested |
-| TC-16 | Expiration alert check | Run the program with items that are expired or nearing expiration. | The applicable expiration alerts are displayed. | To be tested |
+| TC-01 | Add a grocery with valid details | Enter a name, category, positive quantity, valid date, and non-negative price. | The grocery item is added to the inventory. | PASS |
+| TC-02 | Add a grocery with invalid quantity | Enter zero or a negative quantity. | The program rejects the invalid quantity or requests valid input. | PASS |
+| TC-03 | Add a grocery with invalid date | Enter a date that does not follow `YYYY-MM-DD`. | The program rejects the invalid date or requests a valid date. | PASS |
+| TC-04 | View grocery inventory | Select View Current Groceries when records exist. | The recorded grocery items are displayed. | PASS |
+| TC-05 | Search for an existing grocery | Search using the name of an item in the inventory. | The matching grocery record is displayed. | PASS |
+| TC-06 | Search for a missing grocery | Search using a name that is not in the inventory. | The program displays a no-match or not-found message. | PASS |
+| TC-07 | Edit an existing grocery | Enter a valid grocery ID and update one field. | The selected grocery record is updated. | PASS |
+| TC-08 | Delete an existing grocery | Enter a valid grocery ID and confirm deletion. | The item is removed from the active inventory. | PASS |
+| TC-09 | Cancel grocery deletion | Select a grocery and decline the confirmation. | The grocery item remains in the inventory. | PASS |
+| TC-10 | Log consumed quantity | Enter a valid grocery ID and a quantity within the available stock. | The consumed quantity is recorded and the remaining quantity is updated. | PASS |
+| TC-11 | Consume more than available | Enter a quantity greater than the item's available quantity. | The program prevents the invalid consumption entry. | PASS |
+| TC-12 | Log wasted grocery | Enter a valid grocery ID, waste quantity, and reason. | A waste record is created and the estimated loss is recorded. | PASS |
+| TC-13 | View waste history | Select View Waste History after recording waste. | The saved waste entries are displayed. | PASS |
+| TC-14 | View waste report | Select View Waste Report after recording waste. | The report displays information based on recorded waste entries. | PASS |
+| TC-15 | Save and reload records | Save and exit, then run the program again. | Previously saved grocery and waste records are loaded. | PASS |
+| TC-16 | Expiration alert check | Run the program with items that are expired or nearing expiration. | The applicable expiration alerts are displayed. | PASS |
 
 ---
 
